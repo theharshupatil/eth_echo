@@ -2,7 +2,7 @@
 
 **A tiny, readable Ethernet / IPv4 / UDP stack for FPGAs, written from scratch in Verilog. No CPU, no vendor MAC IP.**
 
-![sim](https://github.com/OWNER/eth_echo/actions/workflows/sim.yml/badge.svg)
+![sim](https://github.com/theharshupatil/eth_echo/actions/workflows/sim.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 `eth_echo` makes an FPGA talk on a real Ethernet cable. It does three things:
