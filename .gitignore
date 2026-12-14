@@ -1,0 +1,19 @@
+# simulation
+sim/sim_build/
+__pycache__/
+.pytest_cache/
+*.vcd
+*.fst
+*.result.xml
+results*.xml
+# Vivado
+build_vivado/
+.Xil/
+*.jou
+*.log
+*.str
+vivado*.backup.*
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
