@@ -40,6 +40,9 @@ module echo_top #(
     localparam integer T_PHY  = RST_CYCLES + PHY_RST_CYCLES;
     localparam integer T_WAKE = RST_CYCLES + PHY_RST_CYCLES + PHY_WAKE_CYCLES;
     localparam integer SW = $clog2(T_WAKE + 2);
+    // Initial values are intentional: they ARE the power-on reset
+    // (the FPGA loads them at configuration). Newer Verilator flags this
+    // as PROCASSINIT; the Makefile waives it when Verilator knows that warning.
     reg [SW-1:0] seq_cnt = {SW{1'b0}};
     reg rst = 1'b1, phy_rst_n_r = 1'b0, wake_done = 1'b0, wake_q = 1'b0;
     always @(posedge clk) begin

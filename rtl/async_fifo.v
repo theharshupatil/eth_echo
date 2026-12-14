@@ -37,6 +37,7 @@ module async_fifo #(
 
     // ---------------- write side ----------------
     reg  [ADDR_W:0] wbin, wgray;
+    reg  [ADDR_W:0] rbin, rgray;      // read side, declared early (used by the write side)
     (* ASYNC_REG = "TRUE" *) reg [ADDR_W:0] wq1_rgray, wq2_rgray;
     wire [ADDR_W:0] wbin_next  = wbin + {{ADDR_W{1'b0}}, (wr_en & ~full)};
     wire [ADDR_W:0] wgray_next = (wbin_next >> 1) ^ wbin_next;
@@ -64,7 +65,7 @@ module async_fifo #(
     end
 
     // ---------------- read side ----------------
-    reg  [ADDR_W:0] rbin, rgray;
+    // (rbin/rgray are declared above: the write side already reads rgray)
     (* ASYNC_REG = "TRUE" *) reg [ADDR_W:0] rq1_wgray, rq2_wgray;
     wire [ADDR_W:0] rbin_next  = rbin + {{ADDR_W{1'b0}}, (rd_en & ~empty)};
     wire [ADDR_W:0] rgray_next = (rbin_next >> 1) ^ rbin_next;
